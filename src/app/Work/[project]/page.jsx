@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Aos from "aos";
@@ -7,14 +7,19 @@ import "aos/dist/aos.css";
 
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import Loader from "@/components/loader";
 import Swipe from "./layout/swipe";
 import Desc from "./layout/desc";
 import Sugest from "./layout/sugest";
 
+const REDUCE_MOTION = "(prefers-reduced-motion: reduce)";
+
 export default function Project({ project, suggestion }) {
+    const [reduceMotion, setReduceMotion] = useState(false);
+
     useEffect(() => {
-        Aos.init();
+        const reduce = window.matchMedia(REDUCE_MOTION).matches;
+        setReduceMotion(reduce);
+        Aos.init({ disable: () => reduce });
     }, []);
 
     if (!project)
@@ -22,7 +27,6 @@ export default function Project({ project, suggestion }) {
 
     return (
         <div className="page">
-            <Loader titles={[project.name]} />
             <Header />
 
             <div className="topvid absolute top-0 left-0 z-[-1] w-2/3 max-md:w-[90%] max-sm:w-full">
@@ -35,8 +39,8 @@ export default function Project({ project, suggestion }) {
                             project.videoLink
                         }
                         className="w-full"
-                        autoPlay
-                        loop
+                        autoPlay={!reduceMotion}
+                        loop={!reduceMotion}
                     />
                 ) : (
                     <Image
