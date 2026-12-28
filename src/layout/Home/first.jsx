@@ -1,51 +1,26 @@
 import Header from "@/components/header";
 import Image from "next/image";
-import Link from "next/link";
 
-// الهيرو: الاسم فوق الصورة عشان ما يغطيش وشه ولا يخرج بره الشاشة في الموبايل
 export default function First() {
     return (
-        <section id="first" className="relative">
+        <section id="first" className="relative overflow-hidden">
             <Header />
-
-            <div className="hero-copy">
+            <div className="absolute w-full flex justify-center right-1/2 transform top-[20%] translate-x-1/2 max-md:top-[40%]">
                 <Image
+                    className="ImageName w-3/4 max-md:w-[90%]"
                     src="/imgs/myname.svg"
                     alt="محمد سيد سكيبر"
-                    width={1052}
-                    height={214}
-                    className="hero-name"
+                    width={300}
+                    height={300}
                 />
-
-                <p className="max-w-xl text-lg text-gray-200 max-md:max-w-[90%] max-md:text-base">
-                    مطوّر Flutter و Next.js، وبنيت «حُضور»: تطبيق الحضور
-                    والاختبارات في كلية جامعية.
-                </p>
-
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                    <Link
-                        href="/Work"
-                        className="rounded-full bg-white px-7 py-3 text-base font-bold text-[#171717] transition-colors hover:bg-white/85"
-                    >
-                        شوف أعمالي
-                    </Link>
-                    <Link
-                        href="/#Contact"
-                        className="GlassBG rounded-full px-7 py-3 text-base font-bold transition-colors hover:border-white/30"
-                    >
-                        تواصل معي
-                    </Link>
-                </div>
             </div>
-
             <div className="me">
                 <Image
-                    src="/imgs/me.webp"
-                    width={913}
-                    height={1450}
-                    sizes="(max-width: 768px) 90vw, 520px"
-                    alt="محمد سيد، مطور ويب وتطبيقات Flutter"
-                    priority
+                    src="/imgs/me.png"
+                    className="!w-110 !h-auto max-md:w-300"
+                    width={300}
+                    height={300}
+                    alt="Me"
                 />
             </div>
         </section>

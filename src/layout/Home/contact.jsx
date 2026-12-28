@@ -2,8 +2,15 @@
 import Image from "next/image";
 import { useState } from "react";
 import sendTelegramMessage from "@/utils/sendTelegram";
+import Aos from "aos";
+import "aos/dist/aos.css";
+import { useEffect } from "react";
 
 export default function Contact() {
+    useEffect(() => {
+        Aos.init();
+    }, []);
+
     const [formData, setFormData] = useState({
         cName: "",
         cEmail: "",
@@ -15,33 +22,28 @@ export default function Contact() {
     const filds = [
         {
             name: "cName",
-            title: "اسمك",
+            title: "ما هو اسمك؟",
             place: "محمد سيد",
-            required: true,
         },
         {
             name: "cEmail",
-            title: "بريدك",
+            title: "ما هو بريدك؟",
             place: "skeprcontact@gmail.com",
-            type: "email",
-            required: true,
         },
         {
             name: "cPhone",
-            title: "رقم هاتفك (اختياري)",
-            place: "+20 115 485 5043",
-            type: "tel",
+            title: "ما هو رقم هاتفك؟",
+            place: "+2011548550...",
         },
         {
             name: "cProject",
-            title: "إيه اللي محتاجه؟",
-            place: "تصميم، برمجة، تحرير فيديو...",
-            required: true,
+            title: "فيما تحتاجني؟",
+            place: "تصميم, برمجة, تحرير فيديو...",
         },
         {
             name: "cMessage",
-            title: "رسالتك",
-            place: "السلام عليكم محمد، كنت محتاج مساعدتك في...",
+            title: "ما هي رسالتك؟",
+            place: "السلام عليكم محمد, كنت احتاج مساعدتك في...",
             type: "long",
         },
     ];
@@ -67,33 +69,32 @@ export default function Contact() {
                             sendTelegramMessage(formData);
                         }}
                     >
-                        {filds.map((fild) => (
-                            <div key={fild.name} className="w-full">
-                                <label
-                                    htmlFor={fild.name}
-                                    className="block text-2xl"
-                                >
+                        {filds.map((fild, i) => (
+                            <div key={i} className="w-full">
+                                <h3 className="text-2xl" data-aos="fade-up">
+                                    <span className="text-gray-500 text-[15px]">
+                                        {i + 1}.
+                                    </span>{" "}
                                     {fild.title}
-                                </label>
+                                </h3>
                                 {fild.type === "long" ? (
                                     <textarea
-                                        id={fild.name}
+                                        type="text"
                                         name={fild.name}
                                         value={formData[fild.name]}
                                         onChange={handleChange}
                                         placeholder={fild.place}
-                                        rows={4}
+                                        data-aos="fade-up"
                                         className="text-[20px] w-3/4 border-b-2 outline-none max-md:w-full"
                                     />
                                 ) : (
                                     <input
-                                        id={fild.name}
+                                        type="text"
                                         name={fild.name}
-                                        type={fild.type || "text"}
-                                        required={fild.required}
                                         value={formData[fild.name]}
                                         onChange={handleChange}
                                         placeholder={fild.place}
+                                        data-aos="fade-up"
                                         className="text-[20px] w-3/4 border-b-2 outline-none max-md:w-full"
                                     />
                                 )}
@@ -101,6 +102,7 @@ export default function Contact() {
                         ))}
                         <button
                             type="submit"
+                            data-aos="fade-up"
                             className="lightBut cursor-pointer mt-5"
                         >
                             ارسال
