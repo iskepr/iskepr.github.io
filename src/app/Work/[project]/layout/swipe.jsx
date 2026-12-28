@@ -1,55 +1,50 @@
 "use client";
 
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
 import Image from "next/image";
-import "swiper/css";
 
+// شريط سكرينشوتس المشروع: بيعرض كل الصور بترتيب الريبو وعرض الكارت بيتبع عددهم
 export default function SimpleSwipe({ project, withVid }) {
-    // Screenshots come from the project repo (.skepr_res/screenshots),
-    // with the bundled images as the fallback — see src/lib/projects.js
+    // الصور من ريبو المشروع ولو مفيش بنرجع لصور الموقع
     let images = project.shots || [];
+
+    // الهيرو بيعرض أول صورة لما مفيش فيديو
     if (!withVid && images.length) images = images.slice(1);
 
     if (!images.length) return null;
 
+    const sizing =
+        images.length === 1
+            ? "w-[88%] sm:w-[68%] lg:w-[56%]"
+            : images.length === 2
+            ? "w-[48%] sm:w-[47%] lg:w-[46%]"
+            : images.length === 3
+            ? "w-[46%] sm:w-[30%] lg:w-[31%]"
+            : images.length === 4
+            ? "w-[46%] sm:w-[30%] lg:w-[23%]"
+            : "w-[46%] sm:w-[30%] lg:w-[18.5%]";
+
+    const alignment = images.length <= 2 ? "justify-center" : "justify-start";
+
     return (
-        <Swiper
-            className="w-[90%] mx-20! my-10! mb-5! max-md:mx-5!"
-            loop={true}
-            grabCursor={true}
-            spaceBetween={10}
-            slidesPerView={2}
-            autoplay={{
-                delay: 5000,
-                disableOnInteraction: false,
-            }}
-            breakpoints={{
-                740: { slidesPerView: 3 },
-                840: { slidesPerView: 4 },
-                1024: {
-                    spaceBetween: 20,
-                    slidesPerView:
-                        images.length > 5
-                            ? 5
-                            : images.length > 3
-                            ? images.length - 1
-                            : images.length,
-                },
-            }}
-            modules={[Autoplay]}
-        >
-            {images.map((item, i) => (
-                <SwiperSlide key={i}>
+        <div className="w-[90%] max-w-full mx-20! my-10! mb-5! max-md:mx-5!">
+            <div
+                tabIndex={0}
+                role="region"
+                aria-label={`سكرينشوتس ${project.name}`}
+                className={`flex gap-3 overflow-x-auto pb-3 snap-x snap-mandatory ${alignment}`}
+                style={{ scrollbarWidth: "thin" }}
+            >
+                {images.map((item, i) => (
                     <Image
+                        key={i}
                         alt={`${project.name} skepr محمد سكيبر`}
                         src={item}
                         width={250}
                         height={250}
-                        className="rounded-3xl object-cover w-full"
+                        className={`rounded-3xl object-cover shrink-0 snap-center ${sizing}`}
                     />
-                </SwiperSlide>
-            ))}
-        </Swiper>
+                ))}
+            </div>
+        </div>
     );
 }
